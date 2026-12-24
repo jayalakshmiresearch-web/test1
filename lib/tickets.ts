@@ -52,3 +52,25 @@ export const tickets: Ticket[] = [
     priority: "High",
   },
 ];
+
+export function getTickets(): Ticket[] {
+  return tickets;
+}
+
+export function addTicket(input: {
+  title: string;
+  description: string;
+  priority: TicketPriority;
+}): Ticket {
+  const nextId =
+    tickets.reduce((max, ticket) => Math.max(max, ticket.id), 100) + 1;
+  const ticket: Ticket = {
+    id: nextId,
+    title: input.title,
+    description: input.description,
+    status: "Open",
+    priority: input.priority,
+  };
+  tickets.push(ticket);
+  return ticket;
+}

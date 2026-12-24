@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import StatusBadge from "@/components/status-badge";
-import { tickets, type TicketStatus } from "@/lib/tickets";
+import { getTickets, type TicketStatus } from "@/lib/tickets";
 
 type Filter = "All" | TicketStatus;
 
@@ -14,7 +14,7 @@ export default function TicketList() {
   const [filter, setFilter] = useState<Filter>("All");
 
   const query = search.trim().toLowerCase();
-  const visible = tickets.filter(
+  const visible = getTickets().filter(
     (ticket) =>
       ticket.title.toLowerCase().includes(query) &&
       (filter === "All" || ticket.status === filter),
