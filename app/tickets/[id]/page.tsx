@@ -17,7 +17,7 @@ export default function TicketPage({
   params: Promise<{ id: string }>;
 }) {
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 py-12">
+    <main className="mx-auto w-full max-w-4xl px-6 py-10">
       <Link href="/" className="text-sm font-medium text-blue-600 hover:underline">
         Back to list
       </Link>
