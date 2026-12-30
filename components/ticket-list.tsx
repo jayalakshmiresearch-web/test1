@@ -3,18 +3,17 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import StatusBadge from "@/components/status-badge";
-import type { Ticket, TicketStatus } from "@/lib/tickets";
+import { searchTickets, type StatusFilter } from "@/lib/search";
+import type { Ticket } from "@/lib/tickets";
 
-type Filter = "All" | TicketStatus;
-
-const filters: Filter[] = ["All", "Open", "In progress", "Closed"];
+const filters: StatusFilter[] = ["All", "Open", "In progress", "Closed"];
 
 export default function TicketList() {
   const [tickets, setTickets] = useState<Ticket[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<Filter>("All");
+  const [filter, setFilter] = useState<StatusFilter>("All");
 
   useEffect(() => {
     let cancelled = false;
@@ -58,12 +57,7 @@ export default function TicketList() {
     return <p className="mt-8 text-red-600">{error}</p>;
   }
 
-  const query = search.trim().toLowerCase();
-  const visible = tickets.filter(
-    (ticket) =>
-      ticket.title.toLowerCase().includes(query) &&
-      (filter === "All" || ticket.status === filter),
-  );
+  const visible = searchTickets(tickets, search, filter);
 
   return (
     <>
@@ -78,7 +72,7 @@ export default function TicketList() {
         />
         <select
           value={filter}
-          onChange={(event) => setFilter(event.target.value as Filter)}
+          onChange={(event) => setFilter(event.target.value as StatusFilter)}
           aria-label="Filter by status"
           className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
         >
