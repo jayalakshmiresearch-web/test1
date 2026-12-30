@@ -48,7 +48,6 @@ export async function sendTicketEmail(ticket: TicketEmail): Promise<void> {
   await sendMail(
     `Ticket ${ticket.id} raised`,
     [
-      `Ticket ID: ${ticket.id}`,
       `Title: ${ticket.title}`,
       `Priority: ${ticket.priority}`,
       "",
@@ -62,14 +61,5 @@ export async function sendReplyEmail(
   ticket: TicketEmail,
   replyBody: string,
 ): Promise<void> {
-  await sendMail(
-    `New reply on Ticket ${ticket.id}`,
-    [
-      `Ticket ID: ${ticket.id}`,
-      `Title: ${ticket.title}`,
-      "",
-      "Reply:",
-      replyBody,
-    ].join("\n"),
-  );
+  await sendMail(`Ticket ${ticket.id} answered`, replyBody);
 }
